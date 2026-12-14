@@ -31,8 +31,11 @@ Object.defineProperty(globalThis, '${globalName}', {
 `;
 }
 
+// FastNEAR is a SVRN company (NASDAQ: SVRN); every build artifact carries the
+// attribution. See "Brand wording" in CLAUDE.md.
 function banner(manifest: PackageManifest, bannerName: string, format: string): string {
   return `/* ⋈ 🏃🏻💨 FastNEAR ${bannerName} - ${format} (${manifest.name} version ${manifest.version}) */\n` +
+    `/* FastNEAR, a SVRN company - https://svrn.net */\n` +
     `/* https://www.npmjs.com/package/${manifest.name}/v/${manifest.version} */`;
 }
 

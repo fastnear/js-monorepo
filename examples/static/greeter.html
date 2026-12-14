@@ -249,6 +249,6 @@
   updateUI();
   fetchGreeting();
 </script>
-<footer class="brand-footer">&copy; 2026 FastNEAR · <a href="https://github.com/fastnear/js-monorepo" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="brand-footer">&copy; <span id="copyright-year">2026</span> FastNEAR, <a href="https://svrn.net" target="_blank" rel="noopener">a SVRN company</a> · <a href="https://github.com/fastnear/js-monorepo" target="_blank" rel="noopener">GitHub</a><script>document.getElementById("copyright-year").textContent = String(new Date().getFullYear());</script></footer>
 </body>
 </html>

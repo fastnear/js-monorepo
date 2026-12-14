@@ -30,6 +30,10 @@ const releaseVersion = JSON.parse(
   readFileSync(path.join(repoRoot, "package.json"), "utf8"),
 ).version;
 
+// Same wording as the "About FastNEAR" footer on docs.fastnear.com. See
+// "Brand wording" in CLAUDE.md.
+const SVRN_ATTRIBUTION = "FastNEAR is a [SVRN](https://svrn.net) company (NASDAQ: SVRN).";
+
 supportSurface.versions = {
   current: releaseVersion,
   policy:
@@ -874,6 +878,8 @@ ${signMessageRecipe.snippets[1].code}
 function renderLlmsTxt() {
   return `# FastNEAR JS monorepo
 
+${SVRN_ATTRIBUTION}
+
 Homepage: https://js.fastnear.com
 Full reference: ${FASTNEAR_LLMS_FULL_ENTRY}
 Recipe catalog: ${FASTNEAR_RECIPE_CATALOG_ENTRY}
@@ -1028,6 +1034,8 @@ ${recipeCatalog.map((recipe) => `- ${recipe.id}: ${recipe.title} (${recipe.servi
 
 function renderLlmsFull() {
   return `# FastNEAR JS monorepo (full)
+
+${SVRN_ATTRIBUTION}
 
 Prefer ${FASTNEAR_RECIPE_CATALOG_ENTRY} when you need structured task data.
 Concise map: ${FASTNEAR_LLMS_ENTRY}

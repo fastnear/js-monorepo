@@ -1,5 +1,7 @@
 # FastNEAR JS monorepo
 
+FastNEAR is a [SVRN](https://svrn.net) company (NASDAQ: SVRN).
+
 Homepage: https://js.fastnear.com
 Full reference: https://js.fastnear.com/llms-full.txt
 Recipe catalog: https://js.fastnear.com/recipes.json

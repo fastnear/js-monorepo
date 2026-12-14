@@ -9,6 +9,7 @@
     "install-all": "yarn workspaces foreach --all -t install",
     "install-all:lock": "yarn workspaces foreach --all -t install --refresh-lockfile",
     "pack-all": "yarn workspaces foreach --all -t pack",
+    "audit:brand": "node scripts/audit-brand-spelling.mjs",
     "generate:agent": "node scripts/generate-agent-artifacts.mjs",
     "check:agent": "node scripts/generate-agent-artifacts.mjs --check",
     "test:agent": "yarn check:agent && yarn workspace @fastnear/api build && node scripts/smoke-agent-snippets.mjs",
@@ -22,10 +23,10 @@
     "smoke:x402:published": "node scripts/verify-published-x402.mjs",
     "smoke:services:live": "yarn workspace @fastnear/api build && node scripts/smoke-services-live.mjs",
     "smoke:agent:published": "node scripts/smoke-published-agent-surfaces.mjs",
-    "test": "vitest run && yarn test:agent"
+    "test": "yarn audit:brand && vitest run && yarn test:agent"
   },
   "license": "MIT",
-  "author": "FastNEAR",
+  "author": "FastNEAR, a SVRN company",
   "homepage": "https://js.fastnear.com",
   "repository": {
     "type": "git",
