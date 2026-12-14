@@ -43,7 +43,7 @@ supportSurface.versions = {
 // the three hand-maintained copies of this list had already drifted apart.
 const packageSummaries = {
   "@fastnear/api":
-    "low-level NEAR RPC and FastNear family APIs, plus `near.recipes` task helpers and `near.explain`",
+    "low-level NEAR RPC and FastNEAR family APIs, plus `near.recipes` task helpers and `near.explain`",
   "@fastnear/wallet": "wallet connection and transaction/signing provider",
   "@fastnear/utils": "units, crypto, serialization, storage helpers",
   "@fastnear/seed-phrase":
@@ -688,7 +688,7 @@ function renderApiReadmeSection() {
 
   return `## Low-level-first surface
 
-Use the low-level APIs when you already know the FastNear family and want exact control over request and response shapes. Use ` + "`near.recipes`" + ` when you want the shortest task-oriented helper layered on top of those lower-level surfaces.
+Use the low-level APIs when you already know the FastNEAR family and want exact control over request and response shapes. Use ` + "`near.recipes`" + ` when you want the shortest task-oriented helper layered on top of those lower-level surfaces.
 
 ### ` + "`near.config`" + `
 
@@ -872,7 +872,7 @@ ${signMessageRecipe.snippets[1].code}
 }
 
 function renderLlmsTxt() {
-  return `# FastNear JS monorepo
+  return `# FastNEAR JS monorepo
 
 Homepage: https://js.fastnear.com
 Full reference: ${FASTNEAR_LLMS_FULL_ENTRY}
@@ -1001,7 +1001,7 @@ Wrapper source in repo:
 - recipes/near-node.mjs
 
 Mental model:
-- Start with the low-level APIs when you know the exact FastNear family you want.
+- Start with the low-level APIs when you know the exact FastNEAR family you want.
 - Use near.recipes.* as compact task helpers layered on top of those lower-level APIs.
 - Use near.recipes.list() or near.recipes.toJSON() when you want to discover the task helpers at runtime.
 
@@ -1027,7 +1027,7 @@ ${recipeCatalog.map((recipe) => `- ${recipe.id}: ${recipe.title} (${recipe.servi
 }
 
 function renderLlmsFull() {
-  return `# FastNear JS monorepo (full)
+  return `# FastNEAR JS monorepo (full)
 
 Prefer ${FASTNEAR_RECIPE_CATALOG_ENTRY} when you need structured task data.
 Concise map: ${FASTNEAR_LLMS_ENTRY}

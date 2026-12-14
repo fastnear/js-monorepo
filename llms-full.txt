@@ -1,4 +1,4 @@
-# FastNear JS monorepo (full)
+# FastNEAR JS monorepo (full)
 
 Prefer https://js.fastnear.com/recipes.json when you need structured task data.
 Concise map: https://js.fastnear.com/llms.txt
@@ -12,7 +12,7 @@ Version: 2.5.0 — all `@fastnear/*` packages share one version.
 
 ## Packages
 
-- `@fastnear/api`: low-level NEAR RPC and FastNear family APIs, plus `near.recipes` task helpers and `near.explain`
+- `@fastnear/api`: low-level NEAR RPC and FastNEAR family APIs, plus `near.recipes` task helpers and `near.explain`
 - `@fastnear/wallet`: wallet connection and transaction/signing provider
 - `@fastnear/utils`: units, crypto, serialization, storage helpers
 - `@fastnear/seed-phrase`: BIP-39 seed phrase generation and recovery, SLIP-0010 ed25519 derivation on NEAR's `m/44'/397'/0'` path
@@ -149,7 +149,7 @@ Canonical NEAR JSON-RPC defaults for direct contract views, account state, and t
 
 ### api
 
-FastNear REST aggregations for account holdings, staking, and public-key oriented lookups.
+FastNEAR REST aggregations for account holdings, staking, and public-key oriented lookups.
 
 - Auth style: `bearer`
 - Default base URLs: mainnet `https://api.fastnear.com`, testnet `https://test.api.fastnear.com`
@@ -324,7 +324,7 @@ Set `FASTNEAR_API_KEY` before running the authenticated snippets.
 
 1. Read llms.txt — Start with the concise repo and runtime map.
 2. Fetch recipes.json — Use the hosted machine-readable recipe catalog with stable IDs, families, auth, returns, and snippets.
-3. Run agents.js — Use the hosted terminal wrapper when you want the FastNear JS surface.
+3. Run agents.js — Use the hosted terminal wrapper when you want the FastNEAR JS surface.
 4. Read llms-full.txt — Go here for the complete reference when the concise map is not enough.
 5. Fall back to curl + jq — Use raw transport when survey scripting or HTTP-level inspection is more useful.
 
@@ -1424,7 +1424,7 @@ near.print(
 - Returns: `FastNearApiV1AccountFullResponse`
 - Network: `mainnet`
 - Auth: `none`
-- Summary: Use the FastNear account aggregator when the question is about holdings, NFTs, or staking in one response.
+- Summary: Use the FastNEAR account aggregator when the question is about holdings, NFTs, or staking in one response.
 - Output keys: `account_id`, `state.balance`, `tokens`, `nfts`, `pools`
 - Pagination: none; request fields: none; response fields: none; filters must stay stable: no
 
@@ -1924,7 +1924,7 @@ near.print({
 - Returns: `{ accountId: string } | undefined`
 - Network: `mainnet`
 - Auth: `wallet`
-- Summary: Open the wallet picker and attach a signer to the FastNear runtime.
+- Summary: Open the wallet picker and attach a signer to the FastNEAR runtime.
 - Output keys: `accountId`
 - Pagination: none; request fields: none; response fields: none; filters must stay stable: no
 
@@ -2251,7 +2251,7 @@ Example inputs:
 
 ```json
 {
-  "message": "Sign in to FastNear Berry Club"
+  "message": "Sign in to FastNEAR Berry Club"
 }
 ```
 
@@ -2267,7 +2267,7 @@ Example inputs:
 
 ```js
 const result = await near.recipes.signMessage({
-  message: "Sign in to FastNear Berry Club",
+  message: "Sign in to FastNEAR Berry Club",
   recipient: window.location.host,
   nonce: crypto.getRandomValues(new Uint8Array(32)),
 });
@@ -2298,7 +2298,7 @@ await nearWallet.restore({
 });
 
 const result = await near.recipes.signMessage({
-  message: "Sign in to FastNear Berry Club",
+  message: "Sign in to FastNEAR Berry Club",
   recipient: window.location.host,
   nonce: crypto.getRandomValues(new Uint8Array(32)),
 });
@@ -2498,7 +2498,7 @@ Example inputs:
 {
   "contractId": "berryclub.ek.near",
   "signMessageParams": {
-    "message": "Sign in to FastNear Berry Club",
+    "message": "Sign in to FastNEAR Berry Club",
     "recipient": "example.com",
     "nonce": "(32-byte Uint8Array)"
   }
@@ -2519,7 +2519,7 @@ Example inputs:
 const result = await near.recipes.connect({
   contractId: "berryclub.ek.near",
   signMessageParams: {
-    message: "Sign in to FastNear Berry Club",
+    message: "Sign in to FastNEAR Berry Club",
     recipient: window.location.host,
     nonce: crypto.getRandomValues(new Uint8Array(32)),
   },
@@ -2553,7 +2553,7 @@ await nearWallet.restore({
 const result = await near.recipes.connect({
   contractId: "berryclub.ek.near",
   signMessageParams: {
-    message: "Sign in to FastNear Berry Club",
+    message: "Sign in to FastNEAR Berry Club",
     recipient: window.location.host,
     nonce: crypto.getRandomValues(new Uint8Array(32)),
   },
@@ -2942,7 +2942,7 @@ near.print({
 - Returns: `{ tokens: Array<{ contract_id: string; balance: string; last_update_block_height?: number }> }`
 - Network: `mainnet`
 - Auth: `bearer`
-- Summary: List every NEP-141 contract the account holds via the FastNear indexer in one call.
+- Summary: List every NEP-141 contract the account holds via the FastNEAR indexer in one call.
 - Output keys: `ft_contract_count`, `preview[].contract_id`, `preview[].balance`
 - Pagination: none; request fields: none; response fields: none; filters must stay stable: no
 
@@ -2953,7 +2953,7 @@ Choose this when:
 
 Response notes:
 
-- near.ft.inventory hits the FastNear indexer (api.fastnear.com) — set near.config({ apiKey }) to avoid the public rate limit.
+- near.ft.inventory hits the FastNEAR indexer (api.fastnear.com) — set near.config({ apiKey }) to avoid the public rate limit.
 - Returns one row per FT contract the account currently holds; balances are raw integer strings.
 
 Follow-ups:
@@ -3174,7 +3174,7 @@ near.print({
 - Returns: `{ tokens: Array<{ contract_id: string; last_update_block_height: number | null }> }`
 - Network: `mainnet`
 - Auth: `bearer`
-- Summary: Discover every NEP-171 contract the account holds tokens under via the FastNear indexer.
+- Summary: Discover every NEP-171 contract the account holds tokens under via the FastNEAR indexer.
 - Output keys: `contract_count`, `preview[].contract_id`, `preview[].last_update_block_height`
 - Pagination: none; request fields: none; response fields: none; filters must stay stable: no
 
@@ -3185,7 +3185,7 @@ Choose this when:
 
 Response notes:
 
-- near.nft.inventory hits the FastNear indexer — set near.config({ apiKey }) to avoid the public rate limit.
+- near.nft.inventory hits the FastNEAR indexer — set near.config({ apiKey }) to avoid the public rate limit.
 - One row per NFT contract the account holds — contract ids only, no per-token ids; follow up with nft-for-owner per contract for token details.
 
 Follow-ups:

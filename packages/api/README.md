@@ -7,7 +7,7 @@ This is a workspace package from the [@fastnear/js-monorepo](https://github.com/
 <!-- BEGIN GENERATED:agent-api-surface -->
 ## Low-level-first surface
 
-Use the low-level APIs when you already know the FastNear family and want exact control over request and response shapes. Use `near.recipes` when you want the shortest task-oriented helper layered on top of those lower-level surfaces.
+Use the low-level APIs when you already know the FastNEAR family and want exact control over request and response shapes. Use `near.recipes` when you want the shortest task-oriented helper layered on top of those lower-level surfaces.
 
 ### `near.config`
 
@@ -208,7 +208,7 @@ Set `FASTNEAR_API_KEY` before running the authenticated snippets.
 
 1. Read llms.txt — Start with the concise repo and runtime map.
 2. Fetch recipes.json — Use the hosted machine-readable recipe catalog with stable IDs, families, auth, returns, and snippets.
-3. Run agents.js — Use the hosted terminal wrapper when you want the FastNear JS surface.
+3. Run agents.js — Use the hosted terminal wrapper when you want the FastNEAR JS surface.
 4. Read llms-full.txt — Go here for the complete reference when the concise map is not enough.
 5. Fall back to curl + jq — Use raw transport when survey scripting or HTTP-level inspection is more useful.
 
@@ -270,7 +270,7 @@ Canonical NEAR JSON-RPC defaults for direct contract views, account state, and t
 
 #### api
 
-FastNear REST aggregations for account holdings, staking, and public-key oriented lookups.
+FastNEAR REST aggregations for account holdings, staking, and public-key oriented lookups.
 
 - Auth style: `bearer`
 - Default base URLs: mainnet `https://api.fastnear.com`, testnet `https://test.api.fastnear.com`

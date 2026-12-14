@@ -169,7 +169,7 @@ await near.queryAccount({ accountId: "mike.near", blockId: 100_000_000, useArchi
 ## NEP-141 / NEP-171 helpers
 
 - New `near.ft.*` namespace: `balance`, `metadata`, `totalSupply`,
-  `storageBalance`, `inventory` (latter served by the FastNear indexer).
+  `storageBalance`, `inventory` (latter served by the FastNEAR indexer).
 - New `near.nft.*` namespace: `metadata`, `token`, `forOwner`,
   `supplyForOwner`, `totalSupply`, `tokens`, `inventory`.
 - Each helper is a one-line wrapper around `view` (or the indexer for

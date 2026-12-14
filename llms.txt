@@ -1,4 +1,4 @@
-# FastNear JS monorepo
+# FastNEAR JS monorepo
 
 Homepage: https://js.fastnear.com
 Full reference: https://js.fastnear.com/llms-full.txt
@@ -140,7 +140,7 @@ Wrapper source in repo:
 - recipes/near-node.mjs
 
 Mental model:
-- Start with the low-level APIs when you know the exact FastNear family you want.
+- Start with the low-level APIs when you know the exact FastNEAR family you want.
 - Use near.recipes.* as compact task helpers layered on top of those lower-level APIs.
 - Use near.recipes.list() or near.recipes.toJSON() when you want to discover the task helpers at runtime.
 
@@ -155,13 +155,13 @@ Trial credits / API keys:
 Discovery order:
 - 1. Read llms.txt: Start with the concise repo and runtime map.
 - 2. Fetch recipes.json: Use the hosted machine-readable recipe catalog with stable IDs, families, auth, returns, and snippets.
-- 3. Run agents.js: Use the hosted terminal wrapper when you want the FastNear JS surface.
+- 3. Run agents.js: Use the hosted terminal wrapper when you want the FastNEAR JS surface.
 - 4. Read llms-full.txt: Go here for the complete reference when the concise map is not enough.
 - 5. Fall back to curl + jq: Use raw transport when survey scripting or HTTP-level inspection is more useful.
 
 Families:
 - rpc: Canonical NEAR JSON-RPC defaults for direct contract views, account state, and transaction status checks. Best for Direct contract view calls with exact method names and args. / Canonical account state and access key reads. / Low-level RPC questions before you need indexed or aggregated surfaces..
-- api: FastNear REST aggregations for account holdings, staking, and public-key oriented lookups. Best for Combined account snapshots with fungible tokens, NFTs, and staking. / Public-key-to-account discovery. / Questions where one aggregated response is better than stitching multiple RPC calls..
+- api: FastNEAR REST aggregations for account holdings, staking, and public-key oriented lookups. Best for Combined account snapshots with fungible tokens, NFTs, and staking. / Public-key-to-account discovery. / Questions where one aggregated response is better than stitching multiple RPC calls..
 - tx: Indexed transaction and receipt lookups for readable execution history by hash, account, or block. Best for Starting from one transaction hash or receipt id. / Readable execution stories with receipts already joined in. / Recent account or block-centered transaction history queries..
 - transfers: Asset-movement-focused history for accounts when the question is specifically about transfers, not full execution. Best for Recent transfer feeds for one account. / Asset movement summaries across FT, NFT, and native transfers. / Survey scripting where transfer rows matter more than transaction internals..
 - neardata: Block and shard documents for recent chain-state inspection without reconstructing shard layouts yourself. Best for Recent block inspection and shard-aware exploration. / Questions about network recency or recent transaction volume. / Walking block-height ranges and chunk layouts..

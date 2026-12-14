@@ -84,7 +84,7 @@ near.print(result);
 
 ```js
 const result = await near.recipes.signMessage({
-  message: "Sign in to FastNear Berry Club",
+  message: "Sign in to FastNEAR Berry Club",
   recipient: window.location.host,
   nonce: crypto.getRandomValues(new Uint8Array(32)),
 });
@@ -158,6 +158,6 @@ for using this path in production.
 
 WalletConnect support is excluded from the IIFE bundle to keep it small (~100 KB). Load `@walletconnect/sign-client` separately if needed.
 
-## Part of the FastNear JS monorepo
+## Part of the FastNEAR JS monorepo
 
 See the [project-level README](https://github.com/fastnear/js-monorepo) for more info.

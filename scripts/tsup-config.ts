@@ -32,12 +32,12 @@ Object.defineProperty(globalThis, '${globalName}', {
 }
 
 function banner(manifest: PackageManifest, bannerName: string, format: string): string {
-  return `/* ⋈ 🏃🏻💨 FastNear ${bannerName} - ${format} (${manifest.name} version ${manifest.version}) */\n` +
+  return `/* ⋈ 🏃🏻💨 FastNEAR ${bannerName} - ${format} (${manifest.name} version ${manifest.version}) */\n` +
     `/* https://www.npmjs.com/package/${manifest.name}/v/${manifest.version} */`;
 }
 
 /**
- * Standard FastNear package build:
+ * Standard FastNEAR package build:
  * - CJS bundles each public module entry into a resolvable entry while
  *   retaining workspace/third-party dependencies as external requires.
  * - ESM remains unbundled and tree-shakeable.

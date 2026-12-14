@@ -1256,7 +1256,7 @@ export const ft = {
     view({ contractId, methodName: "storage_balance_of", args: { account_id: accountId }, blockId, useArchival, network }),
 
   // Cross-contract: list every FT contract this account holds, served by
-  // the FastNear indexer. Layer-mixed but the natural name from the
+  // the FastNEAR indexer. Layer-mixed but the natural name from the
   // agent's perspective.
   inventory: ({ accountId, network, ...query }: { accountId: string; network?: FastNearNetworkId; [key: string]: any }) =>
     sendServiceRequest<FastNearApiV1AccountFtResponse>({
@@ -1301,7 +1301,7 @@ export const nft = {
       network,
     }),
 
-  // List every NFT contract this account holds, served by the FastNear indexer.
+  // List every NFT contract this account holds, served by the FastNEAR indexer.
   inventory: ({ accountId, network, ...query }: { accountId: string; network?: FastNearNetworkId; [key: string]: any }) =>
     sendServiceRequest<FastNearApiV1AccountNftResponse>({
       family: "api",
@@ -1496,7 +1496,7 @@ export const signOut = async ({
     // Passing the full default as the *requested* config made its `services`
     // block an explicit override, so signing out reset every caller-configured
     // base URL — a private RPC or indexer silently reverted to the public
-    // FastNear endpoints, even when the network never changed.
+    // FastNEAR endpoints, even when the network never changed.
     setConfig({ networkId: DEFAULT_NETWORK_ID });
     setActiveNetwork(DEFAULT_NETWORK_ID);
   }

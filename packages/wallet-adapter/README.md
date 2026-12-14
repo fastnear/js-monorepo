@@ -51,6 +51,6 @@ near-connect Meteor executor and manifest must expose the corresponding
 delegate-signing capability before applications can reach this through
 `@fastnear/wallet`.
 
-## Part of the FastNear JS monorepo
+## Part of the FastNEAR JS monorepo
 
 See the [project-level README](https://github.com/fastnear/js-monorepo) for more info.

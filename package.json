@@ -25,7 +25,7 @@
     "test": "vitest run && yarn test:agent"
   },
   "license": "MIT",
-  "author": "FastNear",
+  "author": "FastNEAR",
   "homepage": "https://js.fastnear.com",
   "repository": {
     "type": "git",

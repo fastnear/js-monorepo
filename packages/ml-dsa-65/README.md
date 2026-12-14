@@ -30,7 +30,7 @@ The full `ml-dsa-65:` public key is used to add, query, sign with, and delete an
 
 ## Sign explicitly after enrollment
 
-The full public key must already be an authorized access key for `signerId`. The explicit-signer form bypasses FastNear account state and wallets, queries that exact key and permission, reserves a key-scoped nonce, then signs and submits the transaction.
+The full public key must already be an authorized access key for `signerId`. The explicit-signer form bypasses FastNEAR account state and wallets, queries that exact key and permission, reserves a key-scoped nonce, then signs and submits the transaction.
 
 ```ts
 import {
@@ -207,7 +207,7 @@ All decoders require the exact NEAR prefix, exact byte length, valid base58, and
 - ML-DSA-65 public keys are 1,952 bytes and signatures are 3,309 bytes, substantially increasing transaction wire size.
 - NEAR charges an additional 100 Ggas for each outer or delegated ML-DSA verification.
 - `destroy()` performs best-effort zeroization of the package-owned JavaScript buffers. JavaScript runtimes and cryptographic dependencies may retain internal copies, so it is not a hard memory-erasure guarantee.
-- The underlying `@noble/post-quantum` implementation describes itself as self-audited and does not claim constant-time side-channel protection. Assess that constraint before using it with high-value keys or hostile co-tenants. The structural async-compatible FastNear signer interface allows a native, WASM, hardware, or HSM signer to replace this backend later.
+- The underlying `@noble/post-quantum` implementation describes itself as self-audited and does not claim constant-time side-channel protection. Assess that constraint before using it with high-value keys or hostile co-tenants. The structural async-compatible FastNEAR signer interface allows a native, WASM, hardware, or HSM signer to replace this backend later.
 - Check the RPC's active `protocol_version` before adding or using an ML-DSA-65 key. Node software versions and `latest_protocol_version` are not activation signals.
 
 Run a local machine-readable benchmark with:

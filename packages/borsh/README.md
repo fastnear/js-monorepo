@@ -67,6 +67,6 @@ const decoded = deserialize(schema, encoded);
 </script>
 ```
 
-## Part of the FastNear JS monorepo
+## Part of the FastNEAR JS monorepo
 
 See the [project-level README](https://github.com/fastnear/js-monorepo) for more info.
