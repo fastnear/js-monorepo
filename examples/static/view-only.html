@@ -25,7 +25,7 @@
 <body>
 <div class="container">
   <header class="brand-header">
-    <a class="brand-wordmark" href="index.html">FastNear</a>
+    <a class="brand-wordmark" href="index.html">FastNEAR</a>
     <hr class="brand-divider">
   </header>
 
@@ -71,6 +71,6 @@ const metadata = await near.ft.metadata({ contractId: 'wrap.near' });</code></pr
     }
   })();
 </script>
-<footer class="brand-footer">&copy; 2026 FastNear · <a href="https://github.com/fastnear/js-monorepo" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="brand-footer">&copy; <span id="copyright-year">2026</span> FastNEAR, <a href="https://svrn.net" target="_blank" rel="noopener">a SVRN company</a> · <a href="https://github.com/fastnear/js-monorepo" target="_blank" rel="noopener">GitHub</a><script>document.getElementById("copyright-year").textContent = String(new Date().getFullYear());</script></footer>
 </body>
 </html>

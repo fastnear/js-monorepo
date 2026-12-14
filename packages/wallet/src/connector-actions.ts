@@ -36,7 +36,7 @@ function toConnectorAddKeyParams(publicKey: string, accessKey: any): { publicKey
   };
 }
 
-/** Convert a FastNear flat action to the near-connect action shape. */
+/** Convert a FastNEAR flat action to the near-connect action shape. */
 export function toConnectorAction(action: any): ConnectorAction {
   const { type, ...rest } = action;
   switch (type) {

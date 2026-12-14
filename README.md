@@ -61,7 +61,7 @@ Set `FASTNEAR_API_KEY` before running the authenticated snippets.
 
 1. Read llms.txt — Start with the concise repo and runtime map.
 2. Fetch recipes.json — Use the hosted machine-readable recipe catalog with stable IDs, families, auth, returns, and snippets.
-3. Run agents.js — Use the hosted terminal wrapper when you want the FastNear JS surface.
+3. Run agents.js — Use the hosted terminal wrapper when you want the FastNEAR JS surface.
 4. Read llms-full.txt — Go here for the complete reference when the concise map is not enough.
 5. Fall back to curl + jq — Use raw transport when survey scripting or HTTP-level inspection is more useful.
 
@@ -123,7 +123,7 @@ Canonical NEAR JSON-RPC defaults for direct contract views, account state, and t
 
 #### api
 
-FastNear REST aggregations for account holdings, staking, and public-key oriented lookups.
+FastNEAR REST aggregations for account holdings, staking, and public-key oriented lookups.
 
 - Auth style: `bearer`
 - Default base URLs: mainnet `https://api.fastnear.com`, testnet `https://test.api.fastnear.com`
@@ -294,7 +294,7 @@ EOF
 
 #### What does this account own?
 
-Use the FastNear account aggregator when the question is about holdings, NFTs, or staking in one response.
+Use the FastNEAR account aggregator when the question is about holdings, NFTs, or staking in one response.
 
 ```bash
 # Assumes FASTNEAR_API_KEY is already set in your shell.
@@ -1071,7 +1071,7 @@ near.print(balances);
 The repo keeps the confidence ladder intentionally small:
 
 - `yarn test` is the fast local and PR path. It runs Vitest plus the local generated-snippet smoke.
-- `yarn smoke:services:live` is the live infrastructure check. It does one read-only call per FastNear family, including a pinned archival RPC read.
+- `yarn smoke:services:live` is the live infrastructure check. It does one read-only call per FastNEAR family, including a pinned archival RPC read.
 - `yarn smoke:agent:published` is the manual published-surface gate. Use it after publish to verify `agents.js`, `near.js`, `recipes.json`, `llms.txt`, and `llms-full.txt`, including the package-only x402 metadata.
 
 ## Using this repo

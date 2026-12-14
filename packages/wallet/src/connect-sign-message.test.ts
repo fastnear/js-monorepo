@@ -75,7 +75,7 @@ const SIGNED = {
 };
 
 const PARAMS = {
-  message: "Sign in to FastNear Berry Club",
+  message: "Sign in to FastNEAR Berry Club",
   recipient: "example.com",
   nonce: new Uint8Array(32),
 };

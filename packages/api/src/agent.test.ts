@@ -924,7 +924,7 @@ describe("near.recipes", () => {
       signature: "c2ln",
     };
     const signMessageParams = {
-      message: "Sign in to FastNear Berry Club",
+      message: "Sign in to FastNEAR Berry Club",
       recipient: "example.com",
       nonce: new Uint8Array(32),
     };
@@ -961,7 +961,7 @@ describe("near.recipes", () => {
     });
 
     const message = {
-      message: "Sign in to FastNear Berry Club",
+      message: "Sign in to FastNEAR Berry Club",
       recipient: "js.fastnear.com",
       nonce: new Uint8Array(32),
     };

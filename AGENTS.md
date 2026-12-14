@@ -29,6 +29,19 @@ This is a Yarn Berry (v4) monorepo for `@fastnear/*` NPM packages — a TypeScri
 - v2 requires `.js` extensions on subpath imports: `@noble/curves/ed25519.js`, `@noble/hashes/sha2.js`.
 - v2 removed `@noble/curves/abstract/utils` — the `Hex` type no longer exists.
 
+## Brand wording (December 2026)
+
+After the acquisition the brand is spelled **FastNEAR**, matching fastnear.com and docs.fastnear.com. Write it that way in prose, comments, user-facing strings, READMEs, examples and the generated agent artifacts. Identifiers keep their own casing: exported names such as `FastNearRpcError`, `FastNearNetworkId` and `createFastNearWalletSigner` are public API, so renaming them would be a breaking change. The same applies to the `X-FastNear-Smoke-Wallet` header, `FASTNEAR_*` names and lowercase `fastnear` domains, URLs and storage keys. When renaming, use a case-sensitive, whole-word replace only.
+
+FastNEAR is a SVRN company (NASDAQ: SVRN):
+
+- Build banners (`scripts/tsup-config.ts`): a `/* FastNEAR, a SVRN company - https://svrn.net */` line in every CJS, ESM and IIFE artifact.
+- `package.json` `author`: `FastNEAR, a SVRN company` in the root and every workspace.
+- Example footers (`examples/static/*.html`): `© {year} FastNEAR, a SVRN company`, with "a SVRN company" linking to `https://svrn.net`. A one-line inline script fills the current year, so the literal year in the markup is only a no-JS fallback. Never hardcode a year as the only value.
+- Agent artifacts (`llms.txt`, `llms-full.txt`): the line under the title is "FastNEAR is a [SVRN](https://svrn.net) company (NASDAQ: SVRN).", which is the same wording as docs.fastnear.com's "About FastNEAR" footer. It's `SVRN_ATTRIBUTION` in `scripts/generate-agent-artifacts.mjs`.
+
+`yarn audit:brand` (`scripts/audit-brand-spelling.mjs`, the first step of `yarn test`) fails when the legacy spelling appears as a standalone word anywhere in git's source files. Fix a hit in a generated file at its source (`recipes/source.mjs`, `scripts/generate-agent-artifacts.mjs`), then run `yarn generate:agent`.
+
 ## Package dependency graph
 
 ```
@@ -67,7 +80,7 @@ Each buildable package has a `tsup.config.ts` producing three targets:
 - **ESM** (`dist/esm/`): `bundle: false`, same as CJS but ES modules. Generates `.d.ts` types.
 - **IIFE** (`dist/umd/`): `bundle: true`, all dependencies inlined into a single self-contained file. No types. Exposes a `globalName`. Entry is `src/index.ts` → output `dist/umd/browser.global.js`.
 
-All builds: `sourcemap: true`, `minify: false`, `keepNames: true`. Banners include package name/version as comments.
+All builds: `sourcemap: true`, `minify: false`, `keepNames: true`. Banners (from `scripts/tsup-config.ts`) include the package name/version and the "FastNEAR, a SVRN company" attribution as comments.
 
 Import resolution issues (e.g. package exports map mismatches) typically surface only in the IIFE build since it's the only one that resolves dependencies at build time.
 

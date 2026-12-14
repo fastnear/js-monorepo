@@ -1,4 +1,4 @@
-// Structured error type for FastNear HTTP / JSON-RPC failures.
+// Structured error type for FastNEAR HTTP / JSON-RPC failures.
 //
 // `message` is deliberately kept as a JSON string of the failure payload so
 // that legacy consumers keep working unchanged — `explain.error`,

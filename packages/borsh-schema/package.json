@@ -15,7 +15,7 @@
     "clean": "yarn rimraf dist node_modules",
     "type-check": "tsc --noEmit"
   },
-  "author": "FastNear",
+  "author": "FastNEAR, a SVRN company",
   "homepage": "https://js.fastnear.com",
   "repository": {
     "type": "git",

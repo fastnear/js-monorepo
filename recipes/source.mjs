@@ -410,7 +410,7 @@ const result = await near.recipes.transfer({
 near.print(result);`,
 
   signMessage: `const result = await near.recipes.signMessage({
-  message: "Sign in to FastNear Berry Club",
+  message: "Sign in to FastNEAR Berry Club",
   recipient: window.location.host,
   nonce: crypto.getRandomValues(new Uint8Array(32)),
 });
@@ -420,7 +420,7 @@ near.print(result);`,
   connectAndSignMessage: `const result = await near.recipes.connect({
   contractId: "berryclub.ek.near",
   signMessageParams: {
-    message: "Sign in to FastNear Berry Club",
+    message: "Sign in to FastNEAR Berry Club",
     recipient: window.location.host,
     nonce: crypto.getRandomValues(new Uint8Array(32)),
   },
@@ -753,7 +753,7 @@ export const supportSurface = {
       step: 3,
       label: "Run agents.js",
       url: FASTNEAR_AGENT_ENTRY,
-      detail: "Use the hosted terminal wrapper when you want the FastNear JS surface.",
+      detail: "Use the hosted terminal wrapper when you want the FastNEAR JS surface.",
     },
     {
       step: 4,
@@ -874,7 +874,7 @@ export const familyCatalog = [
   },
   {
     id: "api",
-    summary: "FastNear REST aggregations for account holdings, staking, and public-key oriented lookups.",
+    summary: "FastNEAR REST aggregations for account holdings, staking, and public-key oriented lookups.",
     authStyle: "bearer",
     defaultBaseUrls: {
       mainnet: "https://api.fastnear.com",
@@ -1391,7 +1391,7 @@ export const recipeCatalog = [
   enrichRecipe({
     id: "account-full",
     title: "What does this account own?",
-    summary: "Use the FastNear account aggregator when the question is about holdings, NFTs, or staking in one response.",
+    summary: "Use the FastNEAR account aggregator when the question is about holdings, NFTs, or staking in one response.",
     network: "mainnet",
     auth: "none",
     api: "near.api.v1.accountFull",
@@ -1525,7 +1525,7 @@ export const recipeCatalog = [
   enrichRecipe({
     id: "connect-wallet",
     title: "How do I connect a wallet?",
-    summary: "Open the wallet picker and attach a signer to the FastNear runtime.",
+    summary: "Open the wallet picker and attach a signer to the FastNEAR runtime.",
     network: "mainnet",
     auth: "wallet",
     api: "near.recipes.connect",
@@ -1625,7 +1625,7 @@ export const recipeCatalog = [
     auth: "wallet",
     api: "near.recipes.signMessage",
     example: {
-      message: "Sign in to FastNear Berry Club",
+      message: "Sign in to FastNEAR Berry Club",
     },
     snippets: walletSnippets.signMessage,
   }, {
@@ -1706,7 +1706,7 @@ export const recipeCatalog = [
     example: {
       contractId: "berryclub.ek.near",
       signMessageParams: {
-        message: "Sign in to FastNear Berry Club",
+        message: "Sign in to FastNEAR Berry Club",
         recipient: "example.com",
         nonce: "(32-byte Uint8Array)",
       },
@@ -1875,7 +1875,7 @@ export const recipeCatalog = [
   enrichRecipe({
     id: "ft-inventory",
     title: "Which fungible tokens does this account hold?",
-    summary: "List every NEP-141 contract the account holds via the FastNear indexer in one call.",
+    summary: "List every NEP-141 contract the account holds via the FastNEAR indexer in one call.",
     network: "mainnet",
     auth: "bearer",
     api: "near.ft.inventory",
@@ -1891,7 +1891,7 @@ export const recipeCatalog = [
     returns: "{ tokens: Array<{ contract_id: string; balance: string; last_update_block_height?: number }> }",
     outputKeys: ["ft_contract_count", "preview[].contract_id", "preview[].balance"],
     responseNotes: [
-      "near.ft.inventory hits the FastNear indexer (api.fastnear.com) — set near.config({ apiKey }) to avoid the public rate limit.",
+      "near.ft.inventory hits the FastNEAR indexer (api.fastnear.com) — set near.config({ apiKey }) to avoid the public rate limit.",
       "Returns one row per FT contract the account currently holds; balances are raw integer strings.",
     ],
     chooseWhen: [
@@ -1943,7 +1943,7 @@ export const recipeCatalog = [
   enrichRecipe({
     id: "nft-inventory",
     title: "Which NFT contracts does this account hold tokens on?",
-    summary: "Discover every NEP-171 contract the account holds tokens under via the FastNear indexer.",
+    summary: "Discover every NEP-171 contract the account holds tokens under via the FastNEAR indexer.",
     network: "mainnet",
     auth: "bearer",
     api: "near.nft.inventory",
@@ -1959,7 +1959,7 @@ export const recipeCatalog = [
     returns: "{ tokens: Array<{ contract_id: string; last_update_block_height: number | null }> }",
     outputKeys: ["contract_count", "preview[].contract_id", "preview[].last_update_block_height"],
     responseNotes: [
-      "near.nft.inventory hits the FastNear indexer — set near.config({ apiKey }) to avoid the public rate limit.",
+      "near.nft.inventory hits the FastNEAR indexer — set near.config({ apiKey }) to avoid the public rate limit.",
       "One row per NFT contract the account holds — contract ids only, no per-token ids; follow up with nft-for-owner per contract for token details.",
     ],
     chooseWhen: [
