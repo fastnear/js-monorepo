@@ -75,11 +75,18 @@ for (const budget of budgets) {
   );
   const bytes = await readFile(filename);
   const gzipBytes = gzipSync(bytes, { level: 9 }).byteLength;
+  // Budgets track the readable bundle; the minified twin must exist and is
+  // reported alongside it.
+  const minified = await readFile(filename.replace(/\.js$/, ".min.js"));
   const maxGzipGrowth = budget.maxGzipGrowth ?? maxExistingGzipGrowth;
   const result = {
     package: `@fastnear/${budget.package}`,
     rawBytes: bytes.byteLength,
     gzipBytes,
+    minified: {
+      rawBytes: minified.byteLength,
+      gzipBytes: gzipSync(minified, { level: 9 }).byteLength,
+    },
     ...(budget.baselineGzip == null
       ? { budget: { rawBytes: budget.raw, gzipBytes: budget.gzip } }
       : {

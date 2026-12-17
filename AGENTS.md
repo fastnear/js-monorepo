@@ -7,12 +7,16 @@ This is a Yarn Berry (v4) monorepo for `@fastnear/*` NPM packages — a TypeScri
 ## Dependency management
 
 - **Sibling workspace packages** must use `"workspace:*"` references, never pinned versions. Yarn resolves these at publish time.
-- **Shared third-party dependencies** (e.g. `@noble/curves`, `@noble/hashes`, `base58-js`) should use `"*"` in workspace package manifests. The root `package.json` defines the actual version range, so it's managed in one place.
-- After changing dependencies, run `yarn install` to update the lockfile, then `yarn build` to verify.
+- **Shared third-party dependencies** (e.g. `@noble/curves`, `@noble/hashes`, `base58-js`) should use `"*"` in workspace package manifests. The root `package.json` defines the actual version range, so it's managed in one place. `scripts/prepare-package-for-publish.mjs` swaps each `"*"` for the root range at pack time, so the published manifests carry the root's pins.
+- Yarn resolves `"*"` on its own, to the newest release, so a regenerated lockfile can lock a workspace to a different version than the root pins (it has happened with `base58-js` 3.x, TypeScript 7 and `@types/node` 26). `yarn constraints` (run in CI) fails when that happens; fix it by merging the `"<name>@npm:*"` entry into the root's entry in `yarn.lock`.
+- `@fastnear/borsh`, `borsh-schema` and `utils` declare `"sideEffects": false`, so bundlers drop whatever a consumer doesn't import (`toBase58` alone is ~3 KiB gzip, not ~46). Keep their module top level free of side effects: no global writes, polyfills or registrations at import.
+- `base58-js` stays on 2.0.0: 3.x declares only an `import` export condition, so the CJS build's `require("base58-js")` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+- After changing dependencies, run `yarn install` to update the lockfile, then `yarn constraints && yarn build` to verify.
 
 ## Build
 
 - `yarn build` builds all packages (CJS, ESM, IIFE/UMD, and DTS) via tsup/esbuild.
+- The toolchain needs Node 22 (`.nvmrc`, which Cloudflare Pages also reads): tsup 9's CLI is ESM-only and fails on Node 18, and vitest 5 requires 22.12+. The published packages still run on Node 20.19+ (`yarn test:packed` checks 20.19.0 and 22).
 - `yarn type-check` runs tsc without emitting — use `yarn type-check && yarn build` during development.
 - The IIFE build bundles all dependencies (unlike CJS/ESM which leave them external), so import resolution issues often surface only in the IIFE build.
 
@@ -78,9 +82,9 @@ Each buildable package has a `tsup.config.ts` producing three targets:
 
 - **CJS** (`dist/cjs/`): `bundle: false`, dependencies stay as imports, resolved at runtime. Generates `.d.cts` types.
 - **ESM** (`dist/esm/`): `bundle: false`, same as CJS but ES modules. Generates `.d.ts` types.
-- **IIFE** (`dist/umd/`): `bundle: true`, all dependencies inlined into a single self-contained file. No types. Exposes a `globalName`. Entry is `src/index.ts` → output `dist/umd/browser.global.js`.
+- **IIFE** (`dist/umd/`): `bundle: true`, all dependencies inlined into a single self-contained file. No types. Exposes a `globalName`. Entry is `src/index.ts` → output `dist/umd/browser.global.js`, plus a minified twin `dist/umd/browser.global.min.js` (same code and banner, names kept; no source map, which would add ~40–95% to each npm tarball, so debug with the readable file and its map; `yarn test:formats` checks both expose the same global).
 
-All builds: `sourcemap: true`, `minify: false`, `keepNames: true`. Banners (from `scripts/tsup-config.ts`) include the package name/version and the "FastNEAR, a SVRN company" attribution as comments.
+All builds: `sourcemap: true`, `minify: false` (except the `.min.js` twin), `keepNames: true`. Banners (from `scripts/tsup-config.ts`) include the package name/version and the "FastNEAR, a SVRN company" attribution as comments.
 
 Import resolution issues (e.g. package exports map mismatches) typically surface only in the IIFE build since it's the only one that resolves dependencies at build time.
 
@@ -104,6 +108,7 @@ This means script load order doesn't matter — whichever loads second wires the
 Load via `<script>` tag (CDN or local path):
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@fastnear/api@VERSION/dist/umd/browser.global.js"></script>
+<!-- or the minified twin: .../dist/umd/browser.global.min.js -->
 ```
 
 After loading, `window.near` is available globally. Typical usage:
@@ -122,6 +127,13 @@ Examples live in `examples/static/` and `examples/dynamic/`.
 - Stored keys: `config`, `state` (accountId, keys, etc.), `txHistory`, `nonce`.
 - Event system: `near.event.onAccount(cb)`, `near.event.onTx(cb)`.
 - Unbroadcasted events are queued and replayed when the first listener subscribes.
+
+## Gas keys (protocol 85+)
+
+- Borsh: `AccessKeyPermission` variants 2/3 (`gasKeyFunctionCall`, `gasKeyFullAccess`) and `Action` discriminants 12/13 (`transferToGasKey`, `withdrawFromGasKey`). The action entries pin their wire tags with the borsh codec's explicit `tag` field, since nearcore's 9–11 (global-contract / state-init actions) are not modelled.
+- Flat shape: `accessKey: { permission: "GasKeyFullAccess" | "GasKeyFunctionCall", numNonces, receiverId?, methodNames? }` (string discriminators so stale code paths fail loudly). Builders: `actions.addFullAccessGasKey`, `addLimitedAccessGasKey`, `transferToGasKey`, `withdrawFromGasKey`; removal is `deleteKey`.
+- Signing with a gas key uses TransactionV1 (`0x01` prefix, `GasKeyNonce { nonce, nonceIndex }`, trailing `NonceMode`). `sendTx` detects it from the `view_access_key` permission, reads lane nonces via `queryGasKeyNonces`, and keeps one nonce cache per lane (`nonce.<scope>.n<lane>` for lanes > 0). Wallet/connector paths refuse gas-key shapes; `signDelegate` refuses gas-key signers (DelegateV2 is rejected on chain from protocol 87).
+- Golden vectors live in `packages/borsh-schema/src/index.test.ts`; live lifecycle check: `yarn smoke:gas-keys:testnet -- --account <x>.testnet --credential <key.json> --confirm-account <x>.testnet`.
 
 ## Yarn constraints (`yarn.config.cjs`)
 
