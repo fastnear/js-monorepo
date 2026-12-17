@@ -15,6 +15,7 @@ This is a Yarn Berry (v4) monorepo for `@fastnear/*` NPM packages — a TypeScri
 ## Build
 
 - `yarn build` builds all packages (CJS, ESM, IIFE/UMD, and DTS) via tsup/esbuild.
+- The toolchain needs Node 22 (`.nvmrc`, which Cloudflare Pages also reads): tsup 9's CLI is ESM-only and fails on Node 18, and vitest 5 requires 22.12+. The published packages still run on Node 20.19+ (`yarn test:packed` checks 20.19.0 and 22).
 - `yarn type-check` runs tsc without emitting — use `yarn type-check && yarn build` during development.
 - The IIFE build bundles all dependencies (unlike CJS/ESM which leave them external), so import resolution issues often surface only in the IIFE build.
 
