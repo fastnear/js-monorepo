@@ -95,8 +95,8 @@ const paidFetch = createNearPaymentFetch({
 The IIFE bundle exports `window.nearX402`. Pin exact released versions for production use; `browser.global.min.js` is the same bundle minified (about 68 KiB gzip instead of 96).
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@fastnear/wallet@2.5.0/dist/umd/browser.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fastnear/x402@2.5.0/dist/umd/browser.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fastnear/wallet@2.6.0/dist/umd/browser.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fastnear/x402@2.6.0/dist/umd/browser.global.js"></script>
 <script>
   async function payAfterClick(url) {
     const connection = await nearWallet.connect({
