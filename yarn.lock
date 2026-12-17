@@ -321,8 +321,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@fastnear/x402@workspace:packages/x402"
   dependencies:
+    "@fastnear/borsh": "workspace:*"
+    "@fastnear/borsh-schema": "workspace:*"
     "@fastnear/wallet": "workspace:*"
-    "@near-js/transactions": "npm:*"
     "@x402/core": "npm:*"
     "@x402/fetch": "npm:*"
     "@x402/near": "npm:*"
@@ -448,7 +449,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@near-js/transactions@npm:*, @near-js/transactions@npm:2.5.1, @near-js/transactions@npm:^2.5.1":
+"@near-js/transactions@npm:2.5.1, @near-js/transactions@npm:^2.5.1":
   version: 2.5.1
   resolution: "@near-js/transactions@npm:2.5.1"
   dependencies:

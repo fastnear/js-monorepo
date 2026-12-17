@@ -1,10 +1,8 @@
 import type { SpendControls, x402Client as X402Client } from "@x402/core/client";
 import { x402Client } from "@x402/core/client";
 import { wrapFetchWithPayment } from "@x402/fetch";
-import {
-  encodeSignedDelegate,
-  type SignedDelegate,
-} from "@near-js/transactions";
+import { serialize } from "@fastnear/borsh";
+import { nearChainSchema } from "@fastnear/borsh-schema";
 import type { ClientNearSigner } from "@x402/near";
 import { ExactNearScheme } from "@x402/near/exact/client";
 
@@ -120,12 +118,15 @@ function normalizeSignedDelegate(result: unknown): string {
     }
     encoded = value;
   } else if (result && typeof result === "object" && "signedDelegate" in result) {
-    const signedDelegate = (result as { signedDelegate?: SignedDelegate }).signedDelegate;
+    // A near-js SignedDelegate (or its structured clone). The @fastnear schema
+    // encodes it byte-for-byte like near-js's encodeSignedDelegate (see
+    // signed-delegate.test.ts) without bundling near-js and borsh 1.0.
+    const signedDelegate = (result as { signedDelegate?: unknown }).signedDelegate;
     if (!signedDelegate || typeof signedDelegate !== "object") {
       throw new Error("Wallet returned an invalid signedDelegate value");
     }
     try {
-      encoded = toBase64(encodeSignedDelegate(signedDelegate));
+      encoded = toBase64(serialize(nearChainSchema.SignedDelegate, signedDelegate));
     } catch {
       throw new Error("Wallet returned an invalid signedDelegate value");
     }

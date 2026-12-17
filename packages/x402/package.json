@@ -61,7 +61,8 @@
     }
   },
   "dependencies": {
-    "@near-js/transactions": "*",
+    "@fastnear/borsh": "workspace:*",
+    "@fastnear/borsh-schema": "workspace:*",
     "@x402/core": "*",
     "@x402/fetch": "*",
     "@x402/near": "*"
