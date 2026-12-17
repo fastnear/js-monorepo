@@ -46,44 +46,25 @@
     "packages/*"
   ],
   "dependencies": {
-    "@fastnear/near-connect": "^0.14.0",
+    "@fastnear/near-connect": "^0.14.1",
     "@near-js/transactions": "^2.5.1",
-    "@noble/curves": "=2.0.1",
-    "@noble/hashes": "=2.0.1",
-    "@noble/post-quantum": "=0.6.0",
-    "@walletconnect/sign-client": "^2.23.7",
-    "@x402/core": "~2.18.0",
-    "@x402/fetch": "~2.18.0",
-    "@x402/near": "~2.18.0",
+    "@noble/curves": "=2.5.0",
+    "@noble/hashes": "=2.5.0",
+    "@noble/post-quantum": "=0.8.0",
+    "@scure/bip39": "=2.5.0",
+    "@x402/core": "~2.34.0",
+    "@x402/fetch": "~2.34.0",
+    "@x402/near": "~2.34.0",
     "base58-js": "=2.0.0",
-    "events": "^3.3.0",
-    "js-base64": "^3.7.7"
+    "js-base64": "^3.9.10"
   },
   "devDependencies": {
-    "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
-    "@esbuild-plugins/node-modules-polyfill": "^0.2.2",
-    "@types/node": "^22.13.1",
-    "esbuild": "=0.28.1",
-    "http-browserify": "^1.7.0",
-    "https-browserify": "^1.0.0",
-    "process": "^0.11.10",
-    "rimraf": "^6.0.1",
-    "stream-browserify": "^3.0.0",
-    "tsup": "^8.3.6",
-    "typescript": "^5.7.2",
-    "vitest": "^4.1.11"
+    "@types/node": "^22.20.8",
+    "rimraf": "^6.1.5",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
-  "resolutions": {
-    "defu": "^6.1.5",
-    "glob": "^10.5.0",
-    "h3": "^1.15.9",
-    "minimatch": "^9.0.7",
-    "picomatch": "^2.3.2",
-    "postcss": "^8.5.10",
-    "rollup": "^4.59.0",
-    "tar": "^7.5.16",
-    "vite": "^7.3.5",
-    "@walletconnect/jsonrpc-ws-connection/ws": "^7.5.11"
-  },
-  "packageManager": "yarn@4.17.1"
+  "packageManager": "yarn@4.19.0"
 }

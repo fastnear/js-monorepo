@@ -1,4 +1,4 @@
-import type { x402Client as X402Client } from "@x402/core/client";
+import type { SpendControls, x402Client as X402Client } from "@x402/core/client";
 import { x402Client } from "@x402/core/client";
 import { wrapFetchWithPayment } from "@x402/fetch";
 import {
@@ -39,6 +39,14 @@ export interface FastNearWalletSignerOptions {
 export interface NearX402ClientOptions {
   signer: ClientNearSigner;
   network?: NearNetworkPattern;
+  /**
+   * Client spend controls, passed to the x402 client unchanged. Omit to keep
+   * the x402 default: only the network's default asset (Circle USDC on NEAR)
+   * is paid, at most $1 per payment. List other NEP-141 tokens in
+   * `allowedAssets` (with an optional atomic `maxAmountPerPayment`), raise the
+   * USD cap with `maxAmountPerPayment`, or pass `false` to turn the controls off.
+   */
+  spendControls?: SpendControls | false;
 }
 
 export interface NearPaymentFetchOptions extends NearX402ClientOptions {
@@ -182,6 +190,7 @@ export function createFastNearWalletSigner({
 export function createNearX402Client({
   signer,
   network = "near:*",
+  spendControls,
 }: NearX402ClientOptions): X402Client {
   if (!signer || typeof signer.createSignedDelegateAction !== "function") {
     throw new Error("A NEAR x402 client signer is required");
@@ -189,7 +198,11 @@ export function createNearX402Client({
   if (network !== "near:*" && !NEAR_NETWORKS.has(network)) {
     throw new Error(`Unsupported x402 NEAR network pattern: ${network}`);
   }
-  return new x402Client().register(network, new ExactNearScheme(signer));
+  const client = new x402Client().register(network, new ExactNearScheme(signer));
+  if (spendControls !== undefined) {
+    client.setSpendControls(spendControls);
+  }
+  return client;
 }
 
 /** Create a fetch-compatible function that handles x402 payment challenges. */
@@ -197,17 +210,19 @@ export function createNearPaymentFetch({
   signer,
   fetch: fetchImplementation = globalThis.fetch,
   network = "near:*",
+  spendControls,
 }: NearPaymentFetchOptions): typeof globalThis.fetch {
   if (typeof fetchImplementation !== "function") {
     throw new Error("A fetch implementation is required");
   }
   return wrapFetchWithPayment(
     fetchImplementation,
-    createNearX402Client({ signer, network }),
+    createNearX402Client({ signer, network, spendControls }),
   );
 }
 
 export type { ClientNearSigner } from "@x402/near";
+export type { SpendControlAsset, SpendControls } from "@x402/core/client";
 // Value re-export, not `export type`: the dts bundler drops the `type`
 // keyword, so the published d.ts advertises a runtime export either way —
 // make it real (the class is a runtime dependency already imported above).

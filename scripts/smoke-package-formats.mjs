@@ -222,6 +222,10 @@ async function smokeX402BrowserPayment(sandbox) {
     signer,
     fetch: fetchMock,
     network: "near:testnet",
+    // usdc.fakes.testnet is not x402's default asset, so opt it in.
+    spendControls: {
+      allowedAssets: [{ network: "near:testnet", asset: requirements.asset }],
+    },
   });
   const response = await paidFetch("https://example.test/paid");
   if (await response.text() !== "paid" || calls.length !== 2) {

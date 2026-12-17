@@ -43,14 +43,14 @@
   },
   "dependencies": {
     "@fastnear/utils": "workspace:*",
-    "@noble/curves": "2.0.1",
-    "@noble/hashes": "2.0.1",
-    "@scure/bip39": "1.6.0"
+    "@noble/curves": "*",
+    "@noble/hashes": "*",
+    "@scure/bip39": "*"
   },
   "devDependencies": {
     "@types/node": "*",
     "rimraf": "*",
-    "tsup": "^8.3.6",
+    "tsup": "*",
     "typescript": "*"
   }
 }

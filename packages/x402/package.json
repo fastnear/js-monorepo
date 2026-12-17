@@ -77,7 +77,7 @@
   "devDependencies": {
     "@fastnear/wallet": "workspace:*",
     "rimraf": "*",
-    "tsup": "^8.3.6",
+    "tsup": "*",
     "typescript": "*"
   }
 }

@@ -7,8 +7,10 @@ This is a Yarn Berry (v4) monorepo for `@fastnear/*` NPM packages — a TypeScri
 ## Dependency management
 
 - **Sibling workspace packages** must use `"workspace:*"` references, never pinned versions. Yarn resolves these at publish time.
-- **Shared third-party dependencies** (e.g. `@noble/curves`, `@noble/hashes`, `base58-js`) should use `"*"` in workspace package manifests. The root `package.json` defines the actual version range, so it's managed in one place.
-- After changing dependencies, run `yarn install` to update the lockfile, then `yarn build` to verify.
+- **Shared third-party dependencies** (e.g. `@noble/curves`, `@noble/hashes`, `base58-js`) should use `"*"` in workspace package manifests. The root `package.json` defines the actual version range, so it's managed in one place. `scripts/prepare-package-for-publish.mjs` swaps each `"*"` for the root range at pack time, so the published manifests carry the root's pins.
+- Yarn resolves `"*"` on its own, to the newest release, so a regenerated lockfile can lock a workspace to a different version than the root pins (it has happened with `base58-js` 3.x, TypeScript 7 and `@types/node` 26). `yarn constraints` (run in CI) fails when that happens; fix it by merging the `"<name>@npm:*"` entry into the root's entry in `yarn.lock`.
+- `base58-js` stays on 2.0.0: 3.x declares only an `import` export condition, so the CJS build's `require("base58-js")` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+- After changing dependencies, run `yarn install` to update the lockfile, then `yarn constraints && yarn build` to verify.
 
 ## Build
 

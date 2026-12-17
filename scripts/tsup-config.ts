@@ -14,6 +14,9 @@ export interface FastNearTsupOptions {
   moduleEntries?: Record<string, string>;
   sourceEntries?: string[];
   iifePlatform?: Options["platform"];
+  // esbuild plugins for the browser (IIFE) build only; CJS/ESM leave
+  // dependencies external, so there is nothing for them to rewrite.
+  iifeEsbuildPlugins?: Options["esbuildPlugins"];
   // Bundle external dependency types into the emitted .d.ts. Defaults to true.
   // Set false for packages whose public API exposes no third-party types but
   // whose dependency type graph (e.g. the @scure/bip39 wordlist) stalls the
@@ -55,6 +58,7 @@ export function createFastNearTsupConfig({
   moduleEntries = { index: "src/index.ts" },
   sourceEntries = ["src/**/*.ts", "!src/**/*.test.ts"],
   iifePlatform,
+  iifeEsbuildPlugins,
   dtsResolve = true,
 }: FastNearTsupOptions) {
   return defineConfig([
@@ -99,6 +103,7 @@ export function createFastNearTsupConfig({
       sourcemap: true,
       minify: false,
       platform: iifePlatform,
+      esbuildPlugins: iifeEsbuildPlugins,
       banner: { js: banner(manifest, bannerName, "IIFE/UMD") },
       footer: { js: footer },
     },

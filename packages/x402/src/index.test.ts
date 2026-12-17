@@ -24,6 +24,12 @@ const requirements: PaymentRequirements = {
   extra: {},
 };
 
+// usdc.fakes.testnet is not x402's default NEAR asset, so the default spend
+// controls would refuse it; opt in the way an application would.
+const fakeUsdcSpendControls = {
+  allowedAssets: [{ network: "near:testnet" as const, asset: "usdc.fakes.testnet" }],
+};
+
 const signedDelegate = {
   delegateAction: {
     senderId: "payer.testnet",
@@ -208,7 +214,10 @@ describe("x402 client and fetch helpers", () => {
 
   it("creates a client registered for NEAR exact", async () => {
     const createSignedDelegateAction = vi.fn(async () => encodedSignedDelegate);
-    const client = createNearX402Client({ signer: { createSignedDelegateAction } });
+    const client = createNearX402Client({
+      signer: { createSignedDelegateAction },
+      spendControls: fakeUsdcSpendControls,
+    });
     const payment = await client.createPaymentPayload({
       x402Version: 2,
       resource: { url: "https://example.test/paid" },
@@ -219,6 +228,17 @@ describe("x402 client and fetch helpers", () => {
       x402Version: 2,
       paymentRequirements: requirements,
     });
+  });
+
+  it("keeps the x402 default spend controls when none are passed", async () => {
+    const createSignedDelegateAction = vi.fn(async () => encodedSignedDelegate);
+    const client = createNearX402Client({ signer: { createSignedDelegateAction } });
+    await expect(client.createPaymentPayload({
+      x402Version: 2,
+      resource: { url: "https://example.test/paid" },
+      accepts: [requirements],
+    })).rejects.toThrow("spendControls");
+    expect(createSignedDelegateAction).not.toHaveBeenCalled();
   });
 
   it("retries a 402 response with a payment signature", async () => {
@@ -234,7 +254,11 @@ describe("x402 client and fetch helpers", () => {
       }))
       .mockResolvedValueOnce(new Response("paid", { status: 200 }));
     const signer = { createSignedDelegateAction: vi.fn(async () => encodedSignedDelegate) };
-    const paidFetch = createNearPaymentFetch({ signer, fetch: fetchMock });
+    const paidFetch = createNearPaymentFetch({
+      signer,
+      fetch: fetchMock,
+      spendControls: fakeUsdcSpendControls,
+    });
 
     const response = await paidFetch("https://example.test/paid");
     expect(await response.text()).toBe("paid");
@@ -256,7 +280,11 @@ describe("x402 client and fetch helpers", () => {
     const signer = createFastNearWalletSigner({
       wallet: walletReturning("not base64!") as never,
     });
-    const paidFetch = createNearPaymentFetch({ signer, fetch: fetchMock });
+    const paidFetch = createNearPaymentFetch({
+      signer,
+      fetch: fetchMock,
+      spendControls: fakeUsdcSpendControls,
+    });
 
     await expect(paidFetch("https://example.test/paid")).rejects.toThrow("malformed");
     expect(fetchMock).toHaveBeenCalledTimes(1);
