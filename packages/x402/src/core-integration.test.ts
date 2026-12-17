@@ -194,6 +194,9 @@ describe("wallet-free x402 integration", () => {
         signer,
         fetch: sellerFetch,
         network: "near:testnet",
+        spendControls: {
+          allowedAssets: [{ network: "near:testnet", asset: TOKEN_ID, maxAmountPerPayment: "10" }],
+        },
       });
       const response = await paidFetch("https://seller.example.test/paid");
 

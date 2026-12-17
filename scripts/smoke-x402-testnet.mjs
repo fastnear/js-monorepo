@@ -1188,7 +1188,15 @@ async function runExecute(topology, rpcProxy, options, credentials) {
     secretKey: credentials.payer.secretKey,
     rpcUrls: { [NETWORK]: rpcProxy.url },
   });
-  const paidFetch = createNearPaymentFetch({ signer, network: NETWORK });
+  const paidFetch = createNearPaymentFetch({
+    signer,
+    network: NETWORK,
+    // The fixture token is usually not x402's default asset; allow exactly it,
+    // capped at the confirmed amount.
+    spendControls: {
+      allowedAssets: [{ network: NETWORK, asset: options.asset, maxAmountPerPayment: options.amountText }],
+    },
+  });
   const response = await paidFetch(`${topology.seller.url}/paid`);
   if (response.status !== 200 && topology.seller.state.requestError) {
     throw topology.seller.state.requestError;

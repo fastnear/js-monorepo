@@ -108,7 +108,8 @@ describe("createNearResourceServer", () => {
       payTo: "merchant.testnet",
       price: "$1.00",
     }], {});
-    expect(parser).toHaveBeenCalledWith(1, "near:testnet");
+    // Since @x402/core 2.23, parsers receive the decimal string, not a float.
+    expect(parser).toHaveBeenCalledWith("1.00", "near:testnet");
     expect(built[0]).toMatchObject({ asset: "custom-token.testnet", amount: "42" });
   });
 

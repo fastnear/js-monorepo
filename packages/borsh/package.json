@@ -42,7 +42,7 @@
   "devDependencies": {
     "@types/node": "*",
     "rimraf": "*",
-    "tsup": "^8.3.6",
+    "tsup": "*",
     "typescript": "*"
   }
 }

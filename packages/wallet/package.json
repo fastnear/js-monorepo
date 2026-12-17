@@ -39,11 +39,11 @@
     }
   },
   "dependencies": {
-    "@fastnear/near-connect": "^0.14.0"
+    "@fastnear/near-connect": "*"
   },
   "devDependencies": {
     "rimraf": "*",
-    "tsup": "^8.3.6",
+    "tsup": "*",
     "typescript": "*"
   }
 }

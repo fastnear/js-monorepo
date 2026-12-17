@@ -3000,6 +3000,7 @@ export const x402Surface = {
   constraints: [
     "Only x402 v2 exact payments on near:mainnet and near:testnet are supported.",
     "Payments use NEP-141 tokens; native NEAR is not a direct payment asset.",
+    "Payer clients keep x402's default spend controls: only the network's USDC, at most $1 per payment. Pass spendControls to createNearPaymentFetch or createNearX402Client to allow other NEP-141 tokens or raise the cap.",
     "Wallet and local-key payers require full-access keys, and recipients need token storage registration.",
     "Resource servers require an explicit facilitator; no x402.org or other default is selected.",
     "Browser wallet access is injected explicitly and payment occurs only when the application calls the paid fetch function.",

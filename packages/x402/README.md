@@ -69,6 +69,27 @@ console.log(await response.json());
 
 Use `network: "near:*"` (the default) when the client should accept either canonical NEAR network. Use a concrete network to refuse challenges from the other network.
 
+### Spend controls
+
+`createNearPaymentFetch` and `createNearX402Client` keep the x402 client's default spend controls: they pay only in the network's default asset (Circle USDC on NEAR mainnet and testnet), at most $1 per payment, and refuse any other challenge before the signer is asked. Pass `spendControls` to change that:
+
+```js
+const paidFetch = createNearPaymentFetch({
+  signer,
+  network: "near:testnet",
+  spendControls: {
+    // Raise the USD cap that applies to the default asset.
+    maxAmountPerPayment: "$5",
+    // Allow another NEP-141 token, capped in its atomic units.
+    allowedAssets: [
+      { network: "near:testnet", asset: "token.example.testnet", maxAmountPerPayment: "1000000" },
+    ],
+  },
+});
+```
+
+`spendControls: false` turns the controls off entirely.
+
 ### Browser script
 
 The IIFE bundle exports `window.nearX402`. Pin exact released versions for production use.
