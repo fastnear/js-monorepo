@@ -250,14 +250,36 @@ for (const { directory, globalName, probes, subpaths = [] } of packages) {
     );
   }
 
+  // The readable IIFE and its minified twin must expose the same global.
   const browserPath = path.resolve(packageRoot, manifest.browser);
-  const browserSource = await readFile(browserPath, "utf8");
-  const sandbox = createBrowserSandbox();
-  vm.runInNewContext(browserSource, sandbox, { filename: browserPath });
-  if (!sandbox[globalName]) {
-    throw new Error(`${manifest.name} IIFE did not expose globalThis.${globalName}`);
+  const minifiedPath = browserPath.replace(/\.js$/, ".min.js");
+  let readableKeys;
+  for (const iifePath of [browserPath, minifiedPath]) {
+    const label = `${manifest.name} ${iifePath === minifiedPath ? "minified IIFE" : "IIFE"}`;
+    const browserSource = await readFile(iifePath, "utf8");
+    const sandbox = createBrowserSandbox();
+    vm.runInNewContext(browserSource, sandbox, { filename: iifePath });
+    if (!sandbox[globalName]) {
+      throw new Error(`${label} did not expose globalThis.${globalName}`);
+    }
+    assertProbes(sandbox[globalName], probes, label);
+    const keys = JSON.stringify(runtimeKeys(sandbox[globalName]));
+    readableKeys ??= keys;
+    if (keys !== readableKeys) {
+      throw new Error(`${label} exports differ from the readable IIFE\nreadable=${readableKeys}\nminified=${keys}`);
+    }
+    await smokeIifeExtras(directory, globalName, sandbox);
   }
-  assertProbes(sandbox[globalName], probes, `${manifest.name} IIFE`);
+
+  const subpathSummary = subpaths.length === 0
+    ? ""
+    : ` and ${subpaths.length} subpaths`;
+  console.log(
+    `${manifest.name}: CJS, ESM, and IIFE (readable + minified) OK (${rootExportCount} root exports${subpathSummary})`,
+  );
+}
+
+async function smokeIifeExtras(directory, globalName, sandbox) {
   if (directory === "x402") {
     const descriptor = Object.getOwnPropertyDescriptor(sandbox, globalName);
     if (!descriptor || descriptor.configurable !== false) {
@@ -276,11 +298,4 @@ for (const { directory, globalName, probes, subpaths = [] } of packages) {
     }
     await smokeX402BrowserPayment(sandbox);
   }
-
-  const subpathSummary = subpaths.length === 0
-    ? ""
-    : ` and ${subpaths.length} subpaths`;
-  console.log(
-    `${manifest.name}: CJS, ESM, and IIFE OK (${rootExportCount} root exports${subpathSummary})`,
-  );
 }

@@ -9,6 +9,7 @@ This is a Yarn Berry (v4) monorepo for `@fastnear/*` NPM packages — a TypeScri
 - **Sibling workspace packages** must use `"workspace:*"` references, never pinned versions. Yarn resolves these at publish time.
 - **Shared third-party dependencies** (e.g. `@noble/curves`, `@noble/hashes`, `base58-js`) should use `"*"` in workspace package manifests. The root `package.json` defines the actual version range, so it's managed in one place. `scripts/prepare-package-for-publish.mjs` swaps each `"*"` for the root range at pack time, so the published manifests carry the root's pins.
 - Yarn resolves `"*"` on its own, to the newest release, so a regenerated lockfile can lock a workspace to a different version than the root pins (it has happened with `base58-js` 3.x, TypeScript 7 and `@types/node` 26). `yarn constraints` (run in CI) fails when that happens; fix it by merging the `"<name>@npm:*"` entry into the root's entry in `yarn.lock`.
+- `@fastnear/borsh`, `borsh-schema` and `utils` declare `"sideEffects": false`, so bundlers drop whatever a consumer doesn't import (`toBase58` alone is ~3 KiB gzip, not ~46). Keep their module top level free of side effects: no global writes, polyfills or registrations at import.
 - `base58-js` stays on 2.0.0: 3.x declares only an `import` export condition, so the CJS build's `require("base58-js")` fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
 - After changing dependencies, run `yarn install` to update the lockfile, then `yarn constraints && yarn build` to verify.
 
@@ -81,9 +82,9 @@ Each buildable package has a `tsup.config.ts` producing three targets:
 
 - **CJS** (`dist/cjs/`): `bundle: false`, dependencies stay as imports, resolved at runtime. Generates `.d.cts` types.
 - **ESM** (`dist/esm/`): `bundle: false`, same as CJS but ES modules. Generates `.d.ts` types.
-- **IIFE** (`dist/umd/`): `bundle: true`, all dependencies inlined into a single self-contained file. No types. Exposes a `globalName`. Entry is `src/index.ts` → output `dist/umd/browser.global.js`.
+- **IIFE** (`dist/umd/`): `bundle: true`, all dependencies inlined into a single self-contained file. No types. Exposes a `globalName`. Entry is `src/index.ts` → output `dist/umd/browser.global.js`, plus a minified twin `dist/umd/browser.global.min.js` (same code and banner, names kept; no source map, which would add ~40–95% to each npm tarball, so debug with the readable file and its map; `yarn test:formats` checks both expose the same global).
 
-All builds: `sourcemap: true`, `minify: false`, `keepNames: true`. Banners (from `scripts/tsup-config.ts`) include the package name/version and the "FastNEAR, a SVRN company" attribution as comments.
+All builds: `sourcemap: true`, `minify: false` (except the `.min.js` twin), `keepNames: true`. Banners (from `scripts/tsup-config.ts`) include the package name/version and the "FastNEAR, a SVRN company" attribution as comments.
 
 Import resolution issues (e.g. package exports map mismatches) typically surface only in the IIFE build since it's the only one that resolves dependencies at build time.
 
@@ -107,6 +108,7 @@ This means script load order doesn't matter — whichever loads second wires the
 Load via `<script>` tag (CDN or local path):
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@fastnear/api@VERSION/dist/umd/browser.global.js"></script>
+<!-- or the minified twin: .../dist/umd/browser.global.min.js -->
 ```
 
 After loading, `window.near` is available globally. Typical usage:

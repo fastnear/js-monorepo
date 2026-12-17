@@ -48,7 +48,9 @@ function banner(manifest: PackageManifest, bannerName: string, format: string): 
  *   retaining workspace/third-party dependencies as external requires.
  * - ESM remains unbundled and tree-shakeable.
  * - IIFE bundles every dependency reachable from the root entry into one
- *   browser-ready global.
+ *   browser-ready global: a readable browser.global.js (with a source map)
+ *   and a minified browser.global.min.js (same code, names kept, no source
+ *   map: its map alone would add ~40-95% to each npm tarball).
  */
 export function createFastNearTsupConfig({
   manifest,
@@ -61,6 +63,21 @@ export function createFastNearTsupConfig({
   iifeEsbuildPlugins,
   dtsResolve = true,
 }: FastNearTsupOptions) {
+  const iife: Options = {
+    entry: { browser: "src/index.ts" },
+    outDir: "dist/umd",
+    format: ["iife"],
+    globalName,
+    bundle: true,
+    splitting: false,
+    keepNames: true,
+    dts: false,
+    sourcemap: true,
+    platform: iifePlatform,
+    esbuildPlugins: iifeEsbuildPlugins,
+    footer: { js: footer },
+  };
+
   return defineConfig([
     {
       entry: moduleEntries,
@@ -90,22 +107,21 @@ export function createFastNearTsupConfig({
       minify: false,
       banner: { js: banner(manifest, bannerName, "ESM") },
     },
+    // The two IIFE builds share dist/umd and run concurrently; each one's
+    // clean spares the other's files (tsup appends these to its "**/*").
     {
-      entry: { browser: "src/index.ts" },
-      outDir: "dist/umd",
-      format: ["iife"],
-      globalName,
-      bundle: true,
-      splitting: false,
-      clean: true,
-      keepNames: true,
-      dts: false,
-      sourcemap: true,
+      ...iife,
+      clean: ["!browser.global.min.js*"],
       minify: false,
-      platform: iifePlatform,
-      esbuildPlugins: iifeEsbuildPlugins,
       banner: { js: banner(manifest, bannerName, "IIFE/UMD") },
-      footer: { js: footer },
+    },
+    {
+      ...iife,
+      clean: ["!browser.global.js*"],
+      minify: true,
+      sourcemap: false,
+      outExtension: () => ({ js: ".global.min.js" }),
+      banner: { js: banner(manifest, bannerName, "IIFE/UMD, minified") },
     },
   ]);
 }

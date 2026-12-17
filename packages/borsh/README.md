@@ -59,6 +59,8 @@ const decoded = deserialize(schema, encoded);
 
 ## Browser (IIFE)
 
+Each package also ships `dist/umd/browser.global.min.js`: the same bundle minified. It has no source map; debug with `browser.global.js`, which has one.
+
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@fastnear/borsh/dist/umd/browser.global.js"></script>
 <script>
