@@ -4,7 +4,7 @@ FastNEAR is a [SVRN](https://svrn.net) company (NASDAQ: SVRN).
 
 Prefer https://js.fastnear.com/recipes.json when you need structured task data.
 Concise map: https://js.fastnear.com/llms.txt
-Version: 2.5.0 — all `@fastnear/*` packages share one version.
+Version: 2.6.0 — all `@fastnear/*` packages share one version.
 
 ## Load it
 
